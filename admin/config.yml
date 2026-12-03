@@ -1,0 +1,199 @@
+backend:
+  name: github
+  repo: beatlelife/marine-carwash
+  branch: main
+  commit_messages:
+    update: "관리자 수정: {{collection}} 문구"
+
+site_url: https://marinecarwash.co.kr
+display_url: https://marinecarwash.co.kr
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: pages
+    label: 홈페이지
+    files:
+      - name: site
+        label: 홈페이지 문구 전체
+        file: _data/site.yml
+        fields:
+          - label: 검색·공유 설정 (네이버 검색 결과, 카톡 미리보기)
+            name: seo
+            widget: object
+            fields:
+              - { label: "페이지 제목 (검색 결과 제목)", name: title, widget: string }
+              - { label: "페이지 설명 (검색 결과 설명, 핵심 키워드 넣기)", name: description, widget: text }
+              - { label: "카톡 공유 제목", name: share_title, widget: string, required: false }
+          - label: 연락처
+            name: contact
+            widget: object
+            fields:
+              - { label: "전화번호 (예: 010-9779-0871)", name: phone, widget: string }
+          - label: 첫 화면
+            name: hero
+            widget: object
+            fields:
+              - { label: "작은 윗줄", name: eyebrow, widget: string }
+              - { label: "큰 제목 (줄바꿈하면 화면에서도 줄바꿈)", name: headline, widget: text }
+              - { label: "설명", name: text, widget: text }
+              - { label: "버튼 글자", name: button, widget: string }
+              - label: 숫자 칸
+                name: stats
+                widget: list
+                required: false
+                fields:
+                  - { label: "큰 숫자", name: number, widget: string }
+                  - { label: "설명", name: label, widget: string }
+              - { label: "영상 위 작은 글씨", name: video_caption, widget: string, required: false }
+          - label: 작업 모습
+            name: work
+            widget: object
+            fields:
+              - { label: "작은 윗줄", name: label, widget: string }
+              - { label: "제목", name: heading, widget: text }
+              - { label: "설명", name: text, widget: text }
+              - label: 사진
+                name: photos
+                widget: list
+                required: false
+                fields:
+                  - { label: "사진", name: image, widget: image }
+                  - { label: "사진 아래 글", name: caption, widget: string }
+                  - { label: "사진 설명 (보이지 않음, 검색용)", name: alt, widget: string, required: false }
+          - label: 고객 후기
+            name: reviews
+            widget: object
+            fields:
+              - { label: "작은 윗줄", name: label, widget: string }
+              - { label: "제목", name: heading, widget: text }
+              - { label: "설명", name: text, widget: text }
+              - label: 후기 카드
+                name: items
+                widget: list
+                required: false
+                fields:
+                  - { label: "카드 제목", name: title, widget: string }
+                  - { label: "작은 설명", name: sub, widget: string, required: false }
+                  - { label: "문자 캡처 (이름·번호·차량번호 꼭 가리기)", name: image, widget: image }
+          - label: 블로그 글
+            name: blog
+            widget: object
+            fields:
+              - { label: "작은 윗줄", name: label, widget: string }
+              - { label: "제목", name: heading, widget: text }
+              - { label: "설명", name: text, widget: text }
+              - { label: "블로그 첫 화면 주소", name: home_url, widget: string, required: false }
+              - label: 글 카드
+                name: posts
+                widget: list
+                required: false
+                fields:
+                  - { label: "글 제목", name: title, widget: string }
+                  - { label: "글 주소", name: url, widget: string }
+                  - { label: "썸네일", name: image, widget: image, required: false }
+          - label: 안심 장치
+            name: trust
+            widget: object
+            fields:
+              - { label: "작은 윗줄", name: label, widget: string }
+              - { label: "제목", name: heading, widget: text }
+              - label: 카드
+                name: items
+                widget: list
+                required: false
+                fields:
+                  - { label: "카드 제목", name: title, widget: string }
+                  - { label: "카드 내용", name: text, widget: text }
+          - label: 진행 방식
+            name: steps
+            widget: object
+            fields:
+              - { label: "작은 윗줄", name: label, widget: string }
+              - { label: "제목", name: heading, widget: text }
+              - label: 단계 (STEP 번호는 자동)
+                name: items
+                widget: list
+                required: false
+                fields:
+                  - { label: "단계 이름", name: title, widget: string }
+                  - { label: "설명", name: text, widget: text }
+          - label: 요금
+            name: price
+            widget: object
+            fields:
+              - { label: "작은 윗줄", name: label, widget: string }
+              - { label: "제목", name: heading, widget: text }
+              - { label: "설명", name: text, widget: string }
+              - { label: "굵게 강조할 문장", name: highlight, widget: string, required: false }
+              - { label: "1번째 요금 칸 이름", name: col1, widget: string }
+              - { label: "1번째 칸 작은 글씨", name: col1_sub, widget: string, required: false }
+              - { label: "2번째 요금 칸 이름", name: col2, widget: string }
+              - { label: "2번째 칸 작은 글씨", name: col2_sub, widget: string, required: false }
+              - { label: "3번째 요금 칸 이름", name: col3, widget: string }
+              - { label: "3번째 칸 작은 글씨", name: col3_sub, widget: string, required: false }
+              - label: 요금표 줄
+                name: rows
+                widget: list
+                fields:
+                  - { label: "차량 크기", name: size, widget: string }
+                  - { label: "1번째 칸 금액", name: p1, widget: string }
+                  - { label: "2번째 칸 금액", name: p2, widget: string }
+                  - { label: "3번째 칸 금액", name: p3, widget: string }
+              - label: 요금표 아래 안내
+                name: notes
+                widget: list
+                required: false
+                field: { label: "안내 문장", name: note, widget: text }
+          - label: 서비스 지역
+            name: area
+            widget: object
+            fields:
+              - { label: "작은 윗줄", name: label, widget: string }
+              - { label: "제목", name: heading, widget: text }
+              - { label: "설명", name: text, widget: text }
+              - label: 지역 이름
+                name: tags
+                widget: list
+                required: false
+                field: { label: "지역", name: tag, widget: string }
+              - { label: "버튼 글자", name: button, widget: string }
+          - label: 대표 이야기
+            name: about
+            widget: object
+            fields:
+              - { label: "작은 윗줄", name: label, widget: string }
+              - { label: "제목", name: heading, widget: text }
+              - label: 본문 문단
+                name: paragraphs
+                widget: list
+                required: false
+                field: { label: "문단", name: para, widget: text }
+              - { label: "서명", name: sign, widget: string }
+          - label: 자주 묻는 질문
+            name: faq
+            widget: object
+            fields:
+              - { label: "작은 윗줄", name: label, widget: string }
+              - { label: "제목", name: heading, widget: text }
+              - label: 질문
+                name: items
+                widget: list
+                required: false
+                fields:
+                  - { label: "질문", name: q, widget: string }
+                  - { label: "답변", name: a, widget: text }
+          - label: 상담 칸
+            name: cta
+            widget: object
+            fields:
+              - { label: "제목", name: heading, widget: text }
+              - { label: "설명", name: text, widget: text }
+          - label: 맨 아래 사업자 정보
+            name: footer
+            widget: object
+            fields:
+              - label: 줄
+                name: lines
+                widget: list
+                field: { label: "한 줄", name: line, widget: string }

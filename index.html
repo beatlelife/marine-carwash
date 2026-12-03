@@ -1,14 +1,18 @@
+---
+---
+{%- assign d = site.data.site -%}
+{%- assign tel = d.contact.phone | remove: "-" | remove: " " -%}
 <!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="naver-site-verification" content="c06718e44159925591389405dffc659cfb083c22" />
-<title>마린출장세차 | 수원·용인·동탄 아파트 야간 정기출장세차</title>
-<meta name="description" content="수원·용인·동탄·오산 아파트 지하주차장 야간 정기출장세차. 밤 8시~새벽 3시, 세워둔 자리에서 세차합니다. 직영 운영, 전문인 배상책임보험 10억원, 첫 달 불만족 시 100% 환불.">
+<title>{{ d.seo.title | escape }}</title>
+<meta name="description" content="{{ d.seo.description | escape }}">
 <meta property="og:type" content="website">
-<meta property="og:title" content="마린출장세차 | 아파트 야간 정기출장세차">
-<meta property="og:description" content="수원·용인·동탄·오산 아파트 지하주차장 야간 정기출장세차. 밤 8시~새벽 3시, 세워둔 자리에서 세차합니다. 직영 운영, 전문인 배상책임보험 10억원, 첫 달 불만족 시 100% 환불.">
+<meta property="og:title" content="{{ d.seo.share_title | default: d.seo.title | escape }}">
+<meta property="og:description" content="{{ d.seo.description | escape }}">
 <meta property="og:image" content="https://marinecarwash.co.kr/assets/work_poster.jpg">
 <meta property="og:url" content="https://marinecarwash.co.kr/">
 <link rel="canonical" href="https://marinecarwash.co.kr/">
@@ -57,10 +61,12 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
       <a href="#how" style="color: #0E2A30; text-decoration: none; padding: 10px 0">진행 방식</a>
       <a href="#price" style="color: #0E2A30; text-decoration: none; padding: 10px 0">요금</a>
       <a href="#area" style="color: #0E2A30; text-decoration: none; padding: 10px 0">서비스 지역</a>
+      {%- if d.blog.posts.size > 0 %}
       <a href="#blog" style="color: #0E2A30; text-decoration: none; padding: 10px 0">블로그</a>
+      {%- endif %}
       <a href="#faq" style="color: #0E2A30; text-decoration: none; padding: 10px 0">자주 묻는 질문</a>
     </nav>
-    <a class="hdr-call" href="tel:01097790871" style="background: #0E2A30; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 999px">전화 상담 010-9779-0871</a>
+    <a class="hdr-call" href="tel:{{ tel }}" style="background: #0E2A30; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 999px">전화 상담 {{ d.contact.phone | escape }}</a>
   </div>
 </header>
 
@@ -68,190 +74,164 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 <section id="top" style="background: #0B1E24; color: #ffffff">
   <div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
     <div style="flex: 1 1 460px; min-width: 0">
-      <p style="margin: 0 0 16px; color: #3DBCC2; font-weight: 700; font-size: 16px; letter-spacing: 0.02em">아파트 지하주차장 야간 정기세차</p>
-      <h1 style="margin: 0; font-size: clamp(36px, 8vw, 56px); line-height: 1.2; font-weight: 900; letter-spacing: -0.02em">주무시는 동안,<br>차는 깨끗해집니다.</h1>
-      <p style="margin: 24px 0 0; font-size: 19px; color: #C9DDE0; max-width: 520px">밤 8시부터 새벽 3시 사이, 세워둔 그 자리에서 세차합니다. 맡기러 갈 필요도, 기다릴 필요도 없어요.</p>
+      <p style="margin: 0 0 16px; color: #3DBCC2; font-weight: 700; font-size: 16px; letter-spacing: 0.02em">{{ d.hero.eyebrow | escape }}</p>
+      <h1 style="margin: 0; font-size: clamp(36px, 8vw, 56px); line-height: 1.2; font-weight: 900; letter-spacing: -0.02em">{{ d.hero.headline | escape | newline_to_br }}</h1>
+      <p style="margin: 24px 0 0; font-size: 19px; color: #C9DDE0; max-width: 520px">{{ d.hero.text | escape | newline_to_br }}</p>
       <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px">
-        <a href="#contact" style="background: #3DBCC2; color: #0B1E24; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 28px; border-radius: 999px">우리 아파트 되는지 물어보기</a>
+        <a href="#contact" style="background: #3DBCC2; color: #0B1E24; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 28px; border-radius: 999px">{{ d.hero.button | escape }}</a>
         <a href="#price" style="border: 1px solid #4A6A70; color: #ffffff; text-decoration: none; font-weight: 500; font-size: 17px; padding: 16px 28px; border-radius: 999px">요금 보기</a>
       </div>
+      {%- if d.hero.stats.size > 0 %}
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 48px; max-width: 640px">
-        <div style="border-top: 2px solid #3DBCC2; padding-top: 12px"><div style="font-size: 26px; font-weight: 900">1,272대</div><div style="font-size: 14px; color: #A9C3C7">누적 이용 차량 (2026.11 기준)</div></div>
-        <div style="border-top: 2px solid #3DBCC2; padding-top: 12px"><div style="font-size: 26px; font-weight: 900">10억원</div><div style="font-size: 14px; color: #A9C3C7">전문인 배상책임보험</div></div>
-        <div style="border-top: 2px solid #3DBCC2; padding-top: 12px"><div style="font-size: 26px; font-weight: 900">첫 달 100%</div><div style="font-size: 14px; color: #A9C3C7">불만족 시 환불 보증</div></div>
-        <div style="border-top: 2px solid #3DBCC2; padding-top: 12px"><div style="font-size: 26px; font-weight: 900">직영</div><div style="font-size: 14px; color: #A9C3C7">하청·프랜차이즈 없음</div></div>
+        {%- for st in d.hero.stats %}
+        <div style="border-top: 2px solid #3DBCC2; padding-top: 12px"><div style="font-size: 26px; font-weight: 900">{{ st.number | escape }}</div><div style="font-size: 14px; color: #A9C3C7">{{ st.label | escape }}</div></div>
+        {%- endfor %}
       </div>
+      {%- endif %}
     </div>
     <div style="flex: 1 1 420px; min-width: 0">
       <figure style="margin: 0; position: relative">
         <video src="assets/work.mp4" poster="assets/work_poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="지하주차장에서 광택기로 차량을 작업하는 영상" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 20px; background: #15323A"></video>
-        <figcaption style="position: absolute; left: 16px; bottom: 16px; background: rgba(11,30,36,0.82); color: #ffffff; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 999px">실제 작업 영상 · 지하주차장</figcaption>
+        {%- if d.hero.video_caption != blank %}
+        <figcaption style="position: absolute; left: 16px; bottom: 16px; background: rgba(11,30,36,0.82); color: #ffffff; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 999px">{{ d.hero.video_caption | escape }}</figcaption>
+        {%- endif %}
       </figure>
     </div>
   </div>
 </section>
 
+{%- if d.work.photos.size > 0 %}
 <!-- 작업 모습 -->
 <section id="work" style="background: #ffffff">
   <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-    <p style="margin: 0; color: #137077; font-weight: 700">작업 모습</p>
-    <h2 style="margin: 8px 0 12px; font-size: clamp(28px, 6vw, 38px); line-height: 1.3; font-weight: 900">손세차샵 퀄리티 그대로,<br>출장세차합니다.</h2>
-    <p style="margin: 0 0 40px; font-size: 17px; color: #4B6468">썬팅·광택샵을 운영했던 대표가 직접 가르친 직원이, 헤드랜턴을 켜고 극세사 타월로 한 대씩 닦습니다.</p>
+    <p style="margin: 0; color: #137077; font-weight: 700">{{ d.work.label | escape }}</p>
+    <h2 style="margin: 8px 0 12px; font-size: clamp(28px, 6vw, 38px); line-height: 1.3; font-weight: 900">{{ d.work.heading | escape | newline_to_br }}</h2>
+    <p style="margin: 0 0 40px; font-size: 17px; color: #4B6468">{{ d.work.text | escape | newline_to_br }}</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
-      <figure style="margin: 0"><img loading="lazy" src="assets/interior_wipe.jpg" alt="직원이 차량 실내 대시보드를 극세사 타월로 닦는 모습" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px"><figcaption style="margin-top: 10px; font-size: 15px; color: #4B6468">실내 대시보드 닦기 (실내세차 추가 시)</figcaption></figure>
-      <figure style="margin: 0"><img loading="lazy" src="assets/interior_vacuum.jpg" alt="직원이 지하주차장에서 운전석 시트를 진공청소기로 청소하는 모습" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px"><figcaption style="margin-top: 10px; font-size: 15px; color: #4B6468">시트·매트 진공 청소 (실내세차 추가 시)</figcaption></figure>
-      <figure style="margin: 0"><img loading="lazy" src="assets/shop.jpg" alt="세차샵에서 흰색 차량 보닛을 작업하는 모습" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: right center; border-radius: 16px"><figcaption style="margin-top: 10px; font-size: 15px; color: #4B6468">썬팅·광택샵에서 쓰던 방식 그대로</figcaption></figure>
+      {%- for ph in d.work.photos %}
+      <figure style="margin: 0"><img loading="lazy" src="{{ ph.image | escape }}" alt="{{ ph.alt | default: ph.caption | escape }}" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: right center; border-radius: 16px"><figcaption style="margin-top: 10px; font-size: 15px; color: #4B6468">{{ ph.caption | escape }}</figcaption></figure>
+      {%- endfor %}
     </div>
   </div>
 </section>
+{%- endif %}
 
+{%- if d.reviews.items.size > 0 %}
 <!-- 고객 후기 -->
 <section id="reviews" style="background: #F3F9F9">
   <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-    <p style="margin: 0; color: #137077; font-weight: 700">고객 후기</p>
-    <h2 style="margin: 8px 0 12px; font-size: clamp(28px, 6vw, 38px); line-height: 1.3; font-weight: 900">고객님이 직접 보내주신 문자예요.</h2>
-    <p style="margin: 0 0 40px; font-size: 17px; color: #4B6468">꾸며 쓴 후기가 아니라, 세차 후 받은 문자를 그대로 올립니다. 이름과 번호는 가렸어요.</p>
+    <p style="margin: 0; color: #137077; font-weight: 700">{{ d.reviews.label | escape }}</p>
+    <h2 style="margin: 8px 0 12px; font-size: clamp(28px, 6vw, 38px); line-height: 1.3; font-weight: 900">{{ d.reviews.heading | escape | newline_to_br }}</h2>
+    <p style="margin: 0 0 40px; font-size: 17px; color: #4B6468">{{ d.reviews.text | escape | newline_to_br }}</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; align-items: start">
+      {%- for r in d.reviews.items %}
       <article style="background: #ffffff; border-radius: 16px; padding: 20px; border: 1px solid #DCEBEC">
-        <h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">“번호판을 몇 번 확인했어요”</h3>
-        <p style="margin: 0 0 14px; font-size: 14px; color: #4B6468">첫 세차 다음 날 받은 문자</p>
-        <img loading="lazy" src="assets/r1_first.jpg" alt="고객이 보낸 감사 문자 캡처: “번호판을 몇 번 확인했어요”" style="display: block; width: 100%; height: auto; border-radius: 12px; background: #F2F2F2">
+        <h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">{{ r.title | escape }}</h3>
+        {%- if r.sub != blank %}<p style="margin: 0 0 14px; font-size: 14px; color: #4B6468">{{ r.sub | escape }}</p>{% endif %}
+        <img loading="lazy" src="{{ r.image | escape }}" alt="고객이 보낸 감사 문자 캡처: {{ r.title | escape }}" style="display: block; width: 100%; height: auto; border-radius: 12px; background: #F2F2F2">
       </article>
-      <article style="background: #ffffff; border-radius: 16px; padding: 20px; border: 1px solid #DCEBEC">
-        <h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">남편 차를 보고 아내 차도</h3>
-        <p style="margin: 0 0 14px; font-size: 14px; color: #4B6468">가족 차 두 대째 신청</p>
-        <img loading="lazy" src="assets/r2_family.jpg" alt="고객이 보낸 감사 문자 캡처: 남편 차를 보고 아내 차도" style="display: block; width: 100%; height: auto; border-radius: 12px; background: #F2F2F2">
-      </article>
-      <article style="background: #ffffff; border-radius: 16px; padding: 20px; border: 1px solid #DCEBEC">
-        <h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">아이 키우는 집의 차</h3>
-        <p style="margin: 0 0 14px; font-size: 14px; color: #4B6468">육아 중인 고객님</p>
-        <img loading="lazy" src="assets/r5_kids.jpg" alt="고객이 보낸 감사 문자 캡처: 아이 키우는 집의 차" style="display: block; width: 100%; height: auto; border-radius: 12px; background: #F2F2F2">
-      </article>
-      <article style="background: #ffffff; border-radius: 16px; padding: 20px; border: 1px solid #DCEBEC">
-        <h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">출근길이 달라졌다는 말</h3>
-        <p style="margin: 0 0 14px; font-size: 14px; color: #4B6468">아침에 차를 타는 고객님</p>
-        <img loading="lazy" src="assets/r6_morning.jpg" alt="고객이 보낸 감사 문자 캡처: 출근길이 달라졌다는 말" style="display: block; width: 100%; height: auto; border-radius: 12px; background: #F2F2F2">
-      </article>
-      <article style="background: #ffffff; border-radius: 16px; padding: 20px; border: 1px solid #DCEBEC">
-        <h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">스티커 자국까지</h3>
-        <p style="margin: 0 0 14px; font-size: 14px; color: #4B6468">아이오닉5 고객님</p>
-        <img loading="lazy" src="assets/r4_sticker.jpg" alt="고객이 보낸 감사 문자 캡처: 스티커 자국까지" style="display: block; width: 100%; height: auto; border-radius: 12px; background: #F2F2F2">
-      </article>
-      <article style="background: #ffffff; border-radius: 16px; padding: 20px; border: 1px solid #DCEBEC">
-        <h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">세차하다 본 타이어</h3>
-        <p style="margin: 0 0 14px; font-size: 14px; color: #4B6468">망포 고객님 · 타이어 마모 안내 후</p>
-        <img loading="lazy" src="assets/r3_tire.jpg" alt="고객이 보낸 감사 문자 캡처: 세차하다 본 타이어" style="display: block; width: 100%; height: auto; border-radius: 12px; background: #F2F2F2">
-      </article>
+      {%- endfor %}
     </div>
   </div>
 </section>
+{%- endif %}
 
+{%- if d.blog.posts.size > 0 %}
 <!-- 블로그 -->
 <section id="blog" style="background: #ffffff">
   <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px">
-    <p style="margin: 0; color: #137077; font-weight: 700">더 궁금하시다면</p>
-    <h2 style="margin: 8px 0 12px; font-size: clamp(26px, 5.5vw, 34px); line-height: 1.3; font-weight: 900">현장 이야기는 블로그에 적고 있어요.</h2>
-    <p style="margin: 0 0 32px; font-size: 17px; color: #4B6468">어떻게 세차하는지, 어떤 고객님을 만났는지 대표가 직접 씁니다.</p>
+    <p style="margin: 0; color: #137077; font-weight: 700">{{ d.blog.label | escape }}</p>
+    <h2 style="margin: 8px 0 12px; font-size: clamp(26px, 5.5vw, 34px); line-height: 1.3; font-weight: 900">{{ d.blog.heading | escape | newline_to_br }}</h2>
+    <p style="margin: 0 0 32px; font-size: 17px; color: #4B6468">{{ d.blog.text | escape | newline_to_br }}</p>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
-      <a class="bcard" href="https://blog.naver.com/raynoyongin/224355307006" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 6px; background: #ffffff; border-radius: 16px; padding: 14px 14px 18px; text-decoration: none; color: #0E2A30; border: 1px solid #DCEBEC">
-        <img loading="lazy" src="assets/b1.jpg" alt="마린출장세차 로고" style="display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 10px; background: #F3F9F9; margin-bottom: 6px">
+      {%- for b in d.blog.posts %}
+      <a class="bcard" href="{{ b.url | escape }}" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 6px; background: #ffffff; border-radius: 16px; padding: 14px 14px 18px; text-decoration: none; color: #0E2A30; border: 1px solid #DCEBEC">
+        {%- if b.image != blank %}
+        <img loading="lazy" src="{{ b.image | escape }}" alt="" style="display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 10px; background: #F3F9F9; margin-bottom: 6px">
+        {%- endif %}
         <span style="font-size: 13px; color: #137077; font-weight: 700">네이버 블로그</span>
-        <span class="btitle" style="font-size: 17px; font-weight: 700; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">안녕하세요 마린출장세차 서보현 입니다.</span>
+        <span class="btitle" style="font-size: 17px; font-weight: 700; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ b.title | escape }}</span>
         <span style="font-size: 14px; color: #4B6468">글 읽기 →</span>
       </a>
-      <a class="bcard" href="https://blog.naver.com/raynoyongin/224262770796" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 6px; background: #ffffff; border-radius: 16px; padding: 14px 14px 18px; text-decoration: none; color: #0E2A30; border: 1px solid #DCEBEC">
-        <img loading="lazy" src="assets/b2.jpg" alt="세차샵에서 앞유리 유막을 제거하는 모습" style="display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 10px; background: #F3F9F9; margin-bottom: 6px">
-        <span style="font-size: 13px; color: #137077; font-weight: 700">네이버 블로그</span>
-        <span class="btitle" style="font-size: 17px; font-weight: 700; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">앞유리 유막제거 발수코팅, 와이퍼로 닦아도 뿌옇게 보인다면</span>
-        <span style="font-size: 14px; color: #4B6468">글 읽기 →</span>
-      </a>
-      <a class="bcard" href="https://blog.naver.com/raynoyongin/224490143046" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 6px; background: #ffffff; border-radius: 16px; padding: 14px 14px 18px; text-decoration: none; color: #0E2A30; border: 1px solid #DCEBEC">
-        <img loading="lazy" src="assets/b3.jpg" alt="지하주차장에 주차된 흰색 SUV" style="display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 10px; background: #F3F9F9; margin-bottom: 6px">
-        <span style="font-size: 13px; color: #137077; font-weight: 700">네이버 블로그</span>
-        <span class="btitle" style="font-size: 17px; font-weight: 700; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">저희한텐 ‘잘하는 것’은 당연한 것이고 ‘실수 없는 것’이 더 중요합니다.</span>
-        <span style="font-size: 14px; color: #4B6468">글 읽기 →</span>
-      </a>
-      <a class="bcard" href="https://blog.naver.com/raynoyongin/224229094079" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 6px; background: #ffffff; border-radius: 16px; padding: 14px 14px 18px; text-decoration: none; color: #0E2A30; border: 1px solid #DCEBEC">
-        <img loading="lazy" src="assets/b4.jpg" alt="맘카페에 올라온 신생아세차 추천 글 캡처" style="display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 10px; background: #F3F9F9; margin-bottom: 6px">
-        <span style="font-size: 13px; color: #137077; font-weight: 700">네이버 블로그</span>
-        <span class="btitle" style="font-size: 17px; font-weight: 700; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">동탄 신생아세차 고객님 솔직 리뷰</span>
-        <span style="font-size: 14px; color: #4B6468">글 읽기 →</span>
-      </a>
+      {%- endfor %}
     </div>
-    <a href="https://blog.naver.com/raynoyongin" target="_blank" rel="noopener" style="display: inline-block; margin-top: 24px; font-weight: 700; font-size: 16px; padding: 10px 0">블로그 전체 글 보기 →</a>
+    {%- if d.blog.home_url != blank %}
+    <a href="{{ d.blog.home_url | escape }}" target="_blank" rel="noopener" style="display: inline-block; margin-top: 24px; font-weight: 700; font-size: 16px; padding: 10px 0">블로그 전체 글 보기 →</a>
+    {%- endif %}
   </div>
 </section>
+{%- endif %}
 
+{%- if d.trust.items.size > 0 %}
 <!-- 안심 보장 -->
 <section id="trust" style="background: #ffffff">
   <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-    <p style="margin: 0; color: #137077; font-weight: 700">처음이라 걱정되시죠</p>
-    <h2 style="margin: 8px 0 40px; font-size: clamp(28px, 6vw, 38px); line-height: 1.3; font-weight: 900">맡기기 전에 걱정되는 세 가지,<br>미리 막아뒀어요.</h2>
+    <p style="margin: 0; color: #137077; font-weight: 700">{{ d.trust.label | escape }}</p>
+    <h2 style="margin: 8px 0 40px; font-size: clamp(28px, 6vw, 38px); line-height: 1.3; font-weight: 900">{{ d.trust.heading | escape | newline_to_br }}</h2>
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+      {%- for t in d.trust.items %}
       <div style="background: #F3F9F9; border-radius: 20px; padding: 32px">
-        <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#137077" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
-        <h3 style="margin: 16px 0 8px; font-size: 22px; font-weight: 700">첫 달 불만족 시 100% 환불</h3>
-        <p style="margin: 0; font-size: 16px; color: #4B6468">처음 한 달 이용해 보시고 만족스럽지 않으면, 이용 요금을 100% 돌려드립니다. 부담 없이 한 달만 맡겨보세요.</p>
+        {%- case forloop.index %}
+        {%- when 1 %}<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#137077" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        {%- when 2 %}<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#137077" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        {%- when 3 %}<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#137077" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5c2 .7 3.5 2.6 3.5 5.5"/></svg>
+        {%- else %}<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#137077" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+        {%- endcase %}
+        <h3 style="margin: 16px 0 8px; font-size: 22px; font-weight: 700">{{ t.title | escape }}</h3>
+        <p style="margin: 0; font-size: 16px; color: #4B6468">{{ t.text | escape | newline_to_br }}</p>
       </div>
-      <div style="background: #F3F9F9; border-radius: 20px; padding: 32px">
-        <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#137077" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-        <h3 style="margin: 16px 0 8px; font-size: 22px; font-weight: 700">혹시 모를 손상, 10억원 보험으로</h3>
-        <p style="margin: 0; font-size: 16px; color: #4B6468">전문인 배상책임보험 10억원에 가입되어 있습니다.</p>
-      </div>
-      <div style="background: #F3F9F9; border-radius: 20px; padding: 32px">
-        <svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#137077" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5c2 .7 3.5 2.6 3.5 5.5"/></svg>
-        <h3 style="margin: 16px 0 8px; font-size: 22px; font-weight: 700">하청 없이 직접 관리합니다</h3>
-        <p style="margin: 0; font-size: 16px; color: #4B6468">프랜차이즈나 하청이 아닌 직영 운영이라, 누가 내 차를 닦는지 저희가 책임지고 관리해요.</p>
-      </div>
+      {%- endfor %}
     </div>
   </div>
 </section>
+{%- endif %}
 
+{%- if d.steps.items.size > 0 %}
 <!-- 진행 방식 -->
 <section id="how" style="background: #0B1E24; color: #ffffff">
   <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-    <p style="margin: 0; color: #3DBCC2; font-weight: 700">진행 방식</p>
-    <h2 style="margin: 8px 0 40px; font-size: clamp(28px, 6vw, 38px); line-height: 1.3; font-weight: 900">문자 한 통이면 시작돼요.</h2>
+    <p style="margin: 0; color: #3DBCC2; font-weight: 700">{{ d.steps.label | escape }}</p>
+    <h2 style="margin: 8px 0 40px; font-size: clamp(28px, 6vw, 38px); line-height: 1.3; font-weight: 900">{{ d.steps.heading | escape | newline_to_br }}</h2>
     <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px">
-      <li style="border: 1px solid #2B4A51; border-radius: 16px; padding: 28px"><div style="color: #3DBCC2; font-weight: 900; font-size: 15px">STEP 1</div><h3 style="margin: 8px 0 6px; font-size: 20px">상담</h3><p style="margin: 0; color: #C9DDE0; font-size: 15px">전화나 문자로 아파트 단지명과 차종을 알려주세요.</p></li>
-      <li style="border: 1px solid #2B4A51; border-radius: 16px; padding: 28px"><div style="color: #3DBCC2; font-weight: 900; font-size: 15px">STEP 2</div><h3 style="margin: 8px 0 6px; font-size: 20px">주기 선택</h3><p style="margin: 0; color: #C9DDE0; font-size: 15px">주 1회 또는 주 2회 중 고르시면 담당 직원이 배정됩니다.</p></li>
-      <li style="border: 1px solid #2B4A51; border-radius: 16px; padding: 28px"><div style="color: #3DBCC2; font-weight: 900; font-size: 15px">STEP 3</div><h3 style="margin: 8px 0 6px; font-size: 20px">야간 세차</h3><p style="margin: 0; color: #C9DDE0; font-size: 15px">밤 8시~새벽 3시, 지하주차장 그 자리에서 세차합니다.</p></li>
-      <li style="border: 1px solid #2B4A51; border-radius: 16px; padding: 28px"><div style="color: #3DBCC2; font-weight: 900; font-size: 15px">STEP 4</div><h3 style="margin: 8px 0 6px; font-size: 20px">월 1회 결제</h3><p style="margin: 0; color: #C9DDE0; font-size: 15px">매월 청구 문자를 보내드려요. 계좌이체·카드·세금계산서 모두 됩니다.</p></li>
+      {%- for st in d.steps.items %}
+      <li style="border: 1px solid #2B4A51; border-radius: 16px; padding: 28px"><div style="color: #3DBCC2; font-weight: 900; font-size: 15px">STEP {{ forloop.index }}</div><h3 style="margin: 8px 0 6px; font-size: 20px">{{ st.title | escape }}</h3><p style="margin: 0; color: #C9DDE0; font-size: 15px">{{ st.text | escape | newline_to_br }}</p></li>
+      {%- endfor %}
     </ol>
   </div>
 </section>
+{%- endif %}
 
 <!-- 요금 -->
 <section id="price" style="background: #ffffff">
   <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-    <p style="margin: 0; color: #137077; font-weight: 700">요금</p>
-    <h2 style="margin: 8px 0 12px; font-size: clamp(28px, 6vw, 38px); line-height: 1.3; font-weight: 900">한 달 단위, 정해진 금액만.</h2>
-    <p style="margin: 0 0 32px; font-size: 17px; color: #4B6468">차량 크기별 월 요금이에요. (단위: 원) <span style="color: #0E2A30; font-weight: 700">고객 85%가 주 1회를 선택합니다.</span></p>
+    <p style="margin: 0; color: #137077; font-weight: 700">{{ d.price.label | escape }}</p>
+    <h2 style="margin: 8px 0 12px; font-size: clamp(28px, 6vw, 38px); line-height: 1.3; font-weight: 900">{{ d.price.heading | escape | newline_to_br }}</h2>
+    <p style="margin: 0 0 32px; font-size: 17px; color: #4B6468">{{ d.price.text | escape }}{% if d.price.highlight != blank %} <span style="color: #0E2A30; font-weight: 700">{{ d.price.highlight | escape }}</span>{% endif %}</p>
     <div style="overflow-x: auto; border: 1px solid #DCEBEC; border-radius: 20px">
       <table class="ptable" style="width: 100%; min-width: 620px; border-collapse: collapse; font-size: 17px; text-align: center">
         <caption style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">마린출장세차 차량 크기별 월 요금표</caption>
         <thead>
           <tr style="background: #F3F9F9">
             <th scope="col" style="padding: 20px 16px; text-align: left; font-weight: 700">차량 크기</th>
-            <th scope="col" style="padding: 20px 16px; background: #E1F4F5; color: #137077; font-weight: 900">주 1회 <span class="psub">(월 4회)</span><div class="pbadge" style="display: inline-block; margin-left: 8px; background: #137077; color: #ffffff; font-size: 12px; padding: 2px 10px; border-radius: 999px; vertical-align: middle">추천</div></th>
-            <th scope="col" style="padding: 20px 16px; font-weight: 700">주 2회 <span class="psub">(월 8회)</span></th>
-            <th scope="col" style="padding: 20px 16px; font-weight: 700">실내세차<div style="font-size: 13px; font-weight: 500; color: #4B6468">부가세 별도</div></th>
+            <th scope="col" style="padding: 20px 16px; background: #E1F4F5; color: #137077; font-weight: 900">{{ d.price.col1 | escape }} <span class="psub">{{ d.price.col1_sub | escape }}</span><div class="pbadge" style="display: inline-block; margin-left: 8px; background: #137077; color: #ffffff; font-size: 12px; padding: 2px 10px; border-radius: 999px; vertical-align: middle">추천</div></th>
+            <th scope="col" style="padding: 20px 16px; font-weight: 700">{{ d.price.col2 | escape }} <span class="psub">{{ d.price.col2_sub | escape }}</span></th>
+            <th scope="col" style="padding: 20px 16px; font-weight: 700">{{ d.price.col3 | escape }}<div style="font-size: 13px; font-weight: 500; color: #4B6468">{{ d.price.col3_sub | escape }}</div></th>
           </tr>
         </thead>
         <tbody>
-          <tr style="border-top: 1px solid #E6F0F1"><th scope="row" style="padding: 18px 16px; text-align: left; font-weight: 500">경형 / 소형</th><td style="padding: 18px 16px; background: #F3FAFA; color: #137077; font-weight: 900; font-size: 20px">50,000</td><td style="padding: 18px 16px">80,000</td><td style="padding: 18px 16px">20,000</td></tr>
-          <tr style="border-top: 1px solid #E6F0F1"><th scope="row" style="padding: 18px 16px; text-align: left; font-weight: 500">중형 / 소형 SUV</th><td style="padding: 18px 16px; background: #F3FAFA; color: #137077; font-weight: 900; font-size: 20px">70,000</td><td style="padding: 18px 16px">100,000</td><td style="padding: 18px 16px">20,000</td></tr>
-          <tr style="border-top: 1px solid #E6F0F1"><th scope="row" style="padding: 18px 16px; text-align: left; font-weight: 500">대형 / 중형 SUV</th><td style="padding: 18px 16px; background: #F3FAFA; color: #137077; font-weight: 900; font-size: 20px">80,000</td><td style="padding: 18px 16px">120,000</td><td style="padding: 18px 16px">25,000</td></tr>
-          <tr style="border-top: 1px solid #E6F0F1"><th scope="row" style="padding: 18px 16px; text-align: left; font-weight: 500">대형 SUV</th><td style="padding: 18px 16px; background: #F3FAFA; color: #137077; font-weight: 900; font-size: 20px">90,000</td><td style="padding: 18px 16px">130,000</td><td style="padding: 18px 16px">25,000</td></tr>
-          <tr style="border-top: 1px solid #E6F0F1"><th scope="row" style="padding: 18px 16px; text-align: left; font-weight: 500">승합</th><td style="padding: 18px 16px; background: #F3FAFA; color: #137077; font-weight: 900; font-size: 20px">100,000</td><td style="padding: 18px 16px">150,000</td><td style="padding: 18px 16px">30,000</td></tr>
-          <tr style="border-top: 1px solid #E6F0F1"><th scope="row" style="padding: 18px 16px; text-align: left; font-weight: 500">G바겐 / 에스컬레이드</th><td style="padding: 18px 16px; background: #F3FAFA; color: #137077; font-weight: 900; font-size: 20px">120,000</td><td style="padding: 18px 16px">160,000</td><td style="padding: 18px 16px">30,000</td></tr>
+          {%- for row in d.price.rows %}
+          <tr style="border-top: 1px solid #E6F0F1"><th scope="row" style="padding: 18px 16px; text-align: left; font-weight: 500">{{ row.size | escape }}</th><td style="padding: 18px 16px; background: #F3FAFA; color: #137077; font-weight: 900; font-size: 20px">{{ row.p1 | escape }}</td><td style="padding: 18px 16px">{{ row.p2 | escape }}</td><td style="padding: 18px 16px">{{ row.p3 | escape }}</td></tr>
+          {%- endfor %}
         </tbody>
       </table>
     </div>
+    {%- if d.price.notes.size > 0 %}
     <ul style="margin: 32px 0 0; padding: 0 0 0 20px; color: #4B6468; font-size: 16px; display: flex; flex-direction: column; gap: 6px">
-      <li>5주가 있는 달은 추가 요금 없이 5회 세차해드려요. (설·추석·여름휴가 기간은 휴무)</li>
-      <li>실내세차는 외부세차에 추가로 선택하시는 금액이에요. 세단 기준 20,000원(부가세 별도)이고, 차량 크기에 따라 달라집니다.</li>
+      {%- for n in d.price.notes %}
+      <li>{{ n | escape }}</li>
+      {%- endfor %}
     </ul>
+    {%- endif %}
   </div>
 </section>
 
@@ -259,19 +239,15 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 <section id="area" style="background: #F3F9F9">
   <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
     <div style="flex: 1 1 420px; min-width: 0">
-      <p style="margin: 0; color: #137077; font-weight: 700">서비스 지역</p>
-      <h2 style="margin: 8px 0 16px; font-size: clamp(28px, 6vw, 38px); line-height: 1.3; font-weight: 900">수원·용인·동탄·오산<br>아파트 단지</h2>
-      <p style="margin: 0 0 24px; font-size: 17px; color: #4B6468">지하주차장이 있는 아파트라면 대부분 가능해요. 단, 단지 사정상 출입이 어려운 곳이 있어 단지명을 먼저 확인드립니다.</p>
+      <p style="margin: 0; color: #137077; font-weight: 700">{{ d.area.label | escape }}</p>
+      <h2 style="margin: 8px 0 16px; font-size: clamp(28px, 6vw, 38px); line-height: 1.3; font-weight: 900">{{ d.area.heading | escape | newline_to_br }}</h2>
+      <p style="margin: 0 0 24px; font-size: 17px; color: #4B6468">{{ d.area.text | escape | newline_to_br }}</p>
       <div style="display: flex; flex-wrap: wrap; gap: 8px">
-        <span style="background: #ffffff; border: 1px solid #CDE3E5; border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 500">동탄</span>
-        <span style="background: #ffffff; border: 1px solid #CDE3E5; border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 500">수지</span>
-        <span style="background: #ffffff; border: 1px solid #CDE3E5; border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 500">광교</span>
-        <span style="background: #ffffff; border: 1px solid #CDE3E5; border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 500">영통</span>
-        <span style="background: #ffffff; border: 1px solid #CDE3E5; border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 500">망포</span>
-        <span style="background: #ffffff; border: 1px solid #CDE3E5; border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 500">기흥</span>
-        <span style="background: #ffffff; border: 1px solid #CDE3E5; border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 500">오산</span>
+        {%- for tg in d.area.tags %}
+        <span style="background: #ffffff; border: 1px solid #CDE3E5; border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 500">{{ tg | escape }}</span>
+        {%- endfor %}
       </div>
-      <a href="#contact" style="display: inline-block; margin-top: 28px; background: #0E2A30; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 24px; border-radius: 999px">우리 단지 가능한지 확인하기</a>
+      <a href="#contact" style="display: inline-block; margin-top: 28px; background: #0E2A30; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 16px; padding: 14px 24px; border-radius: 999px">{{ d.area.button | escape }}</a>
     </div>
     <div style="flex: 1 1 420px; min-width: 0">
       <img loading="lazy" src="assets/work_poster.jpg" alt="지하주차장에서 차량을 광택 작업하는 모습" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px">
@@ -286,42 +262,41 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
       <img loading="lazy" src="assets/calligraphy.jpg" alt="붓글씨: 나의 소득은 탁월한 세차 품질과 기대를 넘어서는 고객서비스에서 나온다 — 마린출장세차" style="display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 1px 0 #DCEBEC">
     </div>
     <div style="flex: 1 1 480px; min-width: 0">
-      <p style="margin: 0; color: #137077; font-weight: 700">마린출장세차가 일하는 기준</p>
-      <h2 style="margin: 8px 0 20px; font-size: clamp(24px, 5.5vw, 34px); line-height: 1.35; font-weight: 900">“나의 소득은 탁월한 세차 품질과 기대를 넘어서는 고객서비스에서 나온다”</h2>
-      <p style="margin: 0 0 16px; font-size: 17px; color: #4B6468">마린출장세차 대표는 썬팅·광택샵을 운영하며 차를 다뤄온 사람입니다. 샵에서 쓰던 도구와 손기술을 그대로 들고, 이제는 고객님 아파트 지하주차장으로 갑니다.</p>
-      <p style="margin: 0 0 16px; font-size: 17px; color: #4B6468">새로 들어온 직원은 대표가 현장에서 직접 가르칩니다. 하청에 맡기지 않는 직영이라, 누가 어떻게 닦는지 끝까지 책임질 수 있어요. 붓으로 써둔 위 한 문장이 저희가 일하는 기준입니다.</p>
-      <p style="margin: 0; font-size: 16px; font-weight: 700">대표 서보현</p>
+      <p style="margin: 0; color: #137077; font-weight: 700">{{ d.about.label | escape }}</p>
+      <h2 style="margin: 8px 0 20px; font-size: clamp(24px, 5.5vw, 34px); line-height: 1.35; font-weight: 900">{{ d.about.heading | escape | newline_to_br }}</h2>
+      {%- for para in d.about.paragraphs %}
+      <p style="margin: 0 0 16px; font-size: 17px; color: #4B6468">{{ para | escape | newline_to_br }}</p>
+      {%- endfor %}
+      <p style="margin: 0; font-size: 16px; font-weight: 700">{{ d.about.sign | escape }}</p>
     </div>
   </div>
 </section>
 
-
-
+{%- if d.faq.items.size > 0 %}
 <!-- FAQ -->
 <section id="faq" style="background: #ffffff">
   <div style="max-width: 880px; margin: 0 auto; padding: 96px 24px">
-    <p style="margin: 0; color: #137077; font-weight: 700">자주 묻는 질문</p>
-    <h2 style="margin: 8px 0 32px; font-size: clamp(28px, 6vw, 38px); line-height: 1.3; font-weight: 900">상담 전에 많이 물어보세요.</h2>
+    <p style="margin: 0; color: #137077; font-weight: 700">{{ d.faq.label | escape }}</p>
+    <h2 style="margin: 8px 0 32px; font-size: clamp(28px, 6vw, 38px); line-height: 1.3; font-weight: 900">{{ d.faq.heading | escape | newline_to_br }}</h2>
     <div style="display: flex; flex-direction: column; border-top: 1px solid #DCEBEC">
-      <details style="border-bottom: 1px solid #DCEBEC; padding: 20px 4px"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 700">세차는 언제 하나요? 제가 있어야 하나요?<span class="faq-plus" aria-hidden="true" style="color: #137077; font-size: 24px; line-height: 1; transition: transform .2s">+</span></summary><p style="margin: 12px 0 0; color: #4B6468; font-size: 16px">밤 8시~새벽 3시 사이에 지하주차장에서 작업해요. 고객님이 계실 필요는 없습니다.</p></details>
-      <details style="border-bottom: 1px solid #DCEBEC; padding: 20px 4px"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 700">한 달에 5주가 있으면요?<span class="faq-plus" aria-hidden="true" style="color: #137077; font-size: 24px; line-height: 1; transition: transform .2s">+</span></summary><p style="margin: 12px 0 0; color: #4B6468; font-size: 16px">추가 요금 없이 5회 세차해드려요. 대신 설·추석·여름휴가(7월 말~8월 초) 기간은 쉽니다.</p></details>
-      <details style="border-bottom: 1px solid #DCEBEC; padding: 20px 4px"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 700">중간에 그만두면 요금은 어떻게 되나요?<span class="faq-plus" aria-hidden="true" style="color: #137077; font-size: 24px; line-height: 1; transition: transform .2s">+</span></summary><p style="margin: 12px 0 0; color: #4B6468; font-size: 16px">월 중간에 중지하시면 실제로 세차한 횟수만큼만 청구합니다.</p></details>
-      <details style="border-bottom: 1px solid #DCEBEC; padding: 20px 4px"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 700">결제는 어떻게 하나요?<span class="faq-plus" aria-hidden="true" style="color: #137077; font-size: 24px; line-height: 1; transition: transform .2s">+</span></summary><p style="margin: 12px 0 0; color: #4B6468; font-size: 16px">매월 청구 문자를 보내드리고, 계좌이체·카드·세금계산서 발행 모두 가능합니다.</p></details>
-      <details style="border-bottom: 1px solid #DCEBEC; padding: 20px 4px"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 700">세차하다 차에 문제가 생기면요?<span class="faq-plus" aria-hidden="true" style="color: #137077; font-size: 24px; line-height: 1; transition: transform .2s">+</span></summary><p style="margin: 12px 0 0; color: #4B6468; font-size: 16px">전문인 배상책임보험 10억원에 가입되어 있어요.</p></details>
+      {%- for f in d.faq.items %}
+      <details style="border-bottom: 1px solid #DCEBEC; padding: 20px 4px"><summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 700">{{ f.q | escape }}<span class="faq-plus" aria-hidden="true" style="color: #137077; font-size: 24px; line-height: 1; transition: transform .2s">+</span></summary><p style="margin: 12px 0 0; color: #4B6468; font-size: 16px">{{ f.a | escape | newline_to_br }}</p></details>
+      {%- endfor %}
     </div>
   </div>
 </section>
+{%- endif %}
 
 <!-- 상담 CTA -->
 <section id="contact" style="background: #3DBCC2; color: #0B1E24">
   <div style="max-width: 1200px; margin: 0 auto; padding: 80px 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
     <div style="flex: 1 1 420px; min-width: 0">
-      <h2 style="margin: 0 0 10px; font-size: clamp(26px, 6vw, 36px); line-height: 1.3; font-weight: 900">단지명만 알려주세요.<br>가능 여부부터 바로 알려드릴게요.</h2>
-      <p style="margin: 0; font-size: 17px">전화가 어려우시면 문자로 남겨주세요. 확인하는 대로 연락드려요.</p>
+      <h2 style="margin: 0 0 10px; font-size: clamp(26px, 6vw, 36px); line-height: 1.3; font-weight: 900">{{ d.cta.heading | escape | newline_to_br }}</h2>
+      <p style="margin: 0; font-size: 17px">{{ d.cta.text | escape | newline_to_br }}</p>
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 12px">
-      <a href="tel:01097790871" style="background: #0B1E24; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 17px; padding: 18px 28px; border-radius: 999px">전화 상담 010-9779-0871</a>
-      <a href="sms:01097790871" style="background: #ffffff; color: #0B1E24; text-decoration: none; font-weight: 700; font-size: 17px; padding: 18px 28px; border-radius: 999px">문자로 문의하기</a>
+      <a href="tel:{{ tel }}" style="background: #0B1E24; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 17px; padding: 18px 28px; border-radius: 999px">전화 상담 {{ d.contact.phone | escape }}</a>
+      <a href="sms:{{ tel }}" style="background: #ffffff; color: #0B1E24; text-decoration: none; font-weight: 700; font-size: 17px; padding: 18px 28px; border-radius: 999px">문자로 문의하기</a>
     </div>
   </div>
 </section>
@@ -331,9 +306,10 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
   <div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between">
     <div style="display: flex; flex-direction: column; gap: 4px">
       <strong style="color: #ffffff; font-size: 16px">마린출장세차 MARINE CAR WASH</strong>
-      <span>상호 마린출장세차 | 대표 서보현 | 사업자등록번호 494-14-02684</span>
-      <span>마린출장세차 동탄점 | 대표 서보현 | 사업자등록번호 139-37-01910</span>
-      <span>전화 010-9779-0871 | 작업 시간 20:00~03:00 | 서비스 지역 수원·용인·동탄·오산</span>
+      {%- for ln in d.footer.lines %}
+      <span>{{ ln | escape }}</span>
+      {%- endfor %}
+      <span>전화 {{ d.contact.phone | escape }}</span>
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
       <a href="#faq" style="color: #C9DDE0; padding: 10px 0">자주 묻는 질문</a>
@@ -343,6 +319,6 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 
 </div>
 
-<nav class="callbar" aria-label="빠른 상담"><a href="tel:01097790871" style="background:#3DBCC2;color:#0B1E24">전화 상담</a><a href="sms:01097790871" style="background:#ffffff;color:#0B1E24">문자 문의</a></nav>
+<nav class="callbar" aria-label="빠른 상담"><a href="tel:{{ tel }}" style="background:#3DBCC2;color:#0B1E24">전화 상담</a><a href="sms:{{ tel }}" style="background:#ffffff;color:#0B1E24">문자 문의</a></nav>
 </body>
 </html>
