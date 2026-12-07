@@ -105,19 +105,6 @@ collections:
                 fields:
                   - { label: "카드 제목", name: title, widget: string }
                   - { label: "카드 내용", name: text, widget: text }
-          - label: 진행 방식
-            name: steps
-            widget: object
-            fields:
-              - { label: "작은 윗줄", name: label, widget: string }
-              - { label: "제목", name: heading, widget: text }
-              - label: 단계 (STEP 번호는 자동)
-                name: items
-                widget: list
-                required: false
-                fields:
-                  - { label: "단계 이름", name: title, widget: string }
-                  - { label: "설명", name: text, widget: text }
           - label: 요금
             name: price
             widget: object
@@ -158,18 +145,26 @@ collections:
                 required: false
                 field: { label: "지역", name: tag, widget: string }
               - { label: "버튼 글자", name: button, widget: string }
-          - label: 대표 이야기
+          - label: 대표 소개
             name: about
             widget: object
             fields:
-              - { label: "작은 윗줄", name: label, widget: string }
-              - { label: "제목", name: heading, widget: text }
+              - { label: "작은 윗줄 (메뉴 이름과 같게)", name: label, widget: string }
+              - { label: "큰 제목", name: heading, widget: text }
+              - { label: "인용 한 줄 (왼쪽 민트색 줄)", name: quote, widget: string, required: false }
               - label: 본문 문단
                 name: paragraphs
                 widget: list
                 required: false
                 field: { label: "문단", name: para, widget: text }
               - { label: "서명", name: sign, widget: string }
+              - label: 사진 (화살표로 넘기는 사진, 정사각형으로 잘려 보임)
+                name: photos
+                widget: list
+                required: false
+                fields:
+                  - { label: "사진", name: image, widget: image }
+                  - { label: "사진 설명 (보이지 않음, 검색용)", name: alt, widget: string, required: false }
           - label: 자주 묻는 질문
             name: faq
             widget: object

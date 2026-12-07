@@ -32,6 +32,10 @@ details[open] .faq-plus{transform:rotate(45deg)}
 
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 .callbar{display:none}
+.car-track{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.car-track::-webkit-scrollbar{display:none}
+.car-btn{position:absolute;top:calc(50% - 30px);width:44px;height:44px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#0E2A30;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.car-dots button[aria-current="true"]{background:#137077 !important;width:22px !important}
 @media (max-width:640px){
  .ptable{min-width:0 !important;font-size:15px !important;table-layout:fixed}
  .ptable th,.ptable td{padding:12px 6px !important;word-break:keep-all}
@@ -62,7 +66,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
     <a href="#top" aria-label="마린출장세차 홈" style="display: flex; align-items: center"><img src="assets/logo_h.png" class="hdr-logo" alt="마린출장세차 MARINE CAR WASH" style="height: 40px; width: auto"></a>
     <nav class="hdr-nav" aria-label="주요 메뉴" style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; font-weight: 500">
       <a href="#reviews" style="color: #0E2A30; text-decoration: none; padding: 10px 0">고객 후기</a>
-      <a href="#how" style="color: #0E2A30; text-decoration: none; padding: 10px 0">진행 방식</a>
+      <a href="#ceo" style="color: #0E2A30; text-decoration: none; padding: 10px 0">대표 소개</a>
       <a href="#price" style="color: #0E2A30; text-decoration: none; padding: 10px 0">요금</a>
       <a href="#area" style="color: #0E2A30; text-decoration: none; padding: 10px 0">서비스 지역</a>
       {%- if d.blog.posts.size > 0 %}
@@ -190,20 +194,40 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 </section>
 {%- endif %}
 
-{%- if d.steps.items.size > 0 %}
-<!-- 진행 방식 -->
-<section id="how" style="background: #0B1E24; color: #ffffff">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-    <p style="margin: 0; color: #3DBCC2; font-weight: 700">{{ d.steps.label | escape }}</p>
-    <h2 style="margin: 8px 0 40px; font-size: clamp(28px, 6vw, 38px); line-height: 1.3; font-weight: 900">{{ d.steps.heading | escape | newline_to_br }}</h2>
-    <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px">
-      {%- for st in d.steps.items %}
-      <li style="border: 1px solid #2B4A51; border-radius: 16px; padding: 28px"><div style="color: #3DBCC2; font-weight: 900; font-size: 15px">STEP {{ forloop.index }}</div><h3 style="margin: 8px 0 6px; font-size: 20px">{{ st.title | escape }}</h3><p style="margin: 0; color: #C9DDE0; font-size: 15px">{{ st.text | escape | newline_to_br }}</p></li>
+<!-- 대표 소개 -->
+<section id="ceo" style="background: #EEF3F3">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+    <div style="flex: 1 1 460px; min-width: 0">
+      <p style="margin: 0; color: #137077; font-weight: 700">{{ d.about.label | escape }}</p>
+      <h2 style="margin: 8px 0 24px; font-size: clamp(28px, 6vw, 40px); line-height: 1.3; font-weight: 900; letter-spacing: -0.02em">{{ d.about.heading | escape | newline_to_br }}</h2>
+      {%- if d.about.quote != blank %}
+      <p style="margin: 0 0 24px; padding-left: 16px; border-left: 4px solid #3DBCC2; font-size: 20px; font-weight: 700; line-height: 1.5">{{ d.about.quote | escape }}</p>
+      {%- endif %}
+      {%- for para in d.about.paragraphs %}
+      <p style="margin: 0 0 14px; font-size: 17px; color: #3F5A5E; line-height: 1.8">{{ para | escape | newline_to_br }}</p>
       {%- endfor %}
-    </ol>
+      <p style="margin: 20px 0 0; font-size: 17px; font-weight: 700">{{ d.about.sign | escape }}</p>
+    </div>
+    {%- if d.about.photos.size > 0 %}
+    <div style="flex: 1 1 420px; min-width: 0">
+      <div class="car" aria-roledescription="carousel" aria-label="대표 사진" style="position: relative">
+        <div class="car-track" id="carTrack" tabindex="0" style="display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 20px; background: #DDE7E8">
+          {%- for ph in d.about.photos %}
+          <img class="car-slide" {% unless forloop.first %}loading="lazy" {% endunless %}src="{{ ph.image | escape }}" alt="{{ ph.alt | escape }}" style="flex: 0 0 100%; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; scroll-snap-align: start; display: block">
+          {%- endfor %}
+        </div>
+        {%- if d.about.photos.size > 1 %}
+        <button type="button" class="car-btn" id="carPrev" aria-label="이전 사진" style="left: 12px">‹</button>
+        <button type="button" class="car-btn" id="carNext" aria-label="다음 사진" style="right: 12px">›</button>
+        <div class="car-dots" id="carDots" style="display: flex; justify-content: center; gap: 8px; margin-top: 14px">
+          {%- for ph in d.about.photos %}<button type="button" aria-label="{{ forloop.index }}번째 사진" style="width: 10px; height: 10px; padding: 0; border-radius: 999px; border: 0; background: #B9CDCF; cursor: pointer"></button>{%- endfor %}
+        </div>
+        {%- endif %}
+      </div>
+    </div>
+    {%- endif %}
   </div>
 </section>
-{%- endif %}
 
 <!-- 요금 -->
 <section id="price" style="background: #ffffff">
@@ -259,22 +283,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
   </div>
 </section>
 
-<!-- 대표 이야기 -->
-<section id="about" style="background: #ffffff">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-    <div style="flex: 1 1 360px; min-width: 0">
-      <img loading="lazy" src="assets/calligraphy.jpg" alt="붓글씨: 나의 소득은 탁월한 세차 품질과 기대를 넘어서는 고객서비스에서 나온다 — 마린출장세차" style="display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 1px 0 #DCEBEC">
-    </div>
-    <div style="flex: 1 1 480px; min-width: 0">
-      <p style="margin: 0; color: #137077; font-weight: 700">{{ d.about.label | escape }}</p>
-      <h2 style="margin: 8px 0 20px; font-size: clamp(24px, 5.5vw, 34px); line-height: 1.35; font-weight: 900">{{ d.about.heading | escape | newline_to_br }}</h2>
-      {%- for para in d.about.paragraphs %}
-      <p style="margin: 0 0 16px; font-size: 17px; color: #4B6468">{{ para | escape | newline_to_br }}</p>
-      {%- endfor %}
-      <p style="margin: 0; font-size: 16px; font-weight: 700">{{ d.about.sign | escape }}</p>
-    </div>
-  </div>
-</section>
+
 
 {%- if d.faq.items.size > 0 %}
 <!-- FAQ -->
@@ -324,5 +333,15 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 </div>
 
 <nav class="callbar" aria-label="빠른 상담"><a href="tel:{{ tel }}" style="background:#3DBCC2;color:#0B1E24">전화 상담</a><a href="sms:{{ tel }}" style="background:#ffffff;color:#0B1E24">문자 문의</a></nav>
+<script>
+(function(){var t=document.getElementById('carTrack');if(!t)return;var dots=document.querySelectorAll('#carDots button');
+function idx(){return Math.round(t.scrollLeft/t.clientWidth)}
+function go(i){var n=t.children.length;i=(i+n)%n;t.scrollTo({left:i*t.clientWidth,behavior:'smooth'})}
+function mark(){var k=idx();dots.forEach(function(d,j){if(j===k)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')})}
+var p=document.getElementById('carPrev'),n=document.getElementById('carNext');
+if(p)p.addEventListener('click',function(){go(idx()-1)});if(n)n.addEventListener('click',function(){go(idx()+1)});
+dots.forEach(function(d,j){d.addEventListener('click',function(){go(j)})});
+t.addEventListener('scroll',function(){clearTimeout(t._m);t._m=setTimeout(mark,60)});mark();})();
+</script>
 </body>
 </html>
