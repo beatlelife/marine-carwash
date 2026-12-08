@@ -32,6 +32,12 @@ details[open] .faq-plus{transform:rotate(45deg)}
 
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 .callbar{display:none}
+@media (max-width:640px){
+ .hs{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px !important;margin:0 -24px;padding:4px 24px 12px;scroll-padding:0 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start !important}
+ .hs::-webkit-scrollbar{display:none}
+ .hs>*{flex:0 0 80%;scroll-snap-align:start;min-width:0}
+ .hs-hint{display:block !important}
+}
 .car-track{scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .car-track::-webkit-scrollbar{display:none}
 .car-btn{position:absolute;top:calc(50% - 30px);width:44px;height:44px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#0E2A30;font-size:28px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -108,21 +114,40 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
   </div>
 </section>
 
-{%- if d.work.photos.size > 0 %}
-<!-- 작업 모습 -->
-<section id="work" style="background: #ffffff">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
-    <p style="margin: 0; color: #137077; font-weight: 700">{{ d.work.label | escape }}</p>
-    <h2 style="margin: 8px 0 12px; font-size: clamp(28px, 6vw, 38px); line-height: 1.3; font-weight: 900">{{ d.work.heading | escape | newline_to_br }}</h2>
-    <p style="margin: 0 0 40px; font-size: 17px; color: #4B6468">{{ d.work.text | escape | newline_to_br }}</p>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
-      {%- for ph in d.work.photos %}
-      <figure style="margin: 0"><img loading="lazy" src="{{ ph.image | escape }}" alt="{{ ph.alt | default: ph.caption | escape }}" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: right center; border-radius: 16px"><figcaption style="margin-top: 10px; font-size: 15px; color: #4B6468">{{ ph.caption | escape }}</figcaption></figure>
+<!-- 대표 소개 -->
+<section id="ceo" style="background: #EEF3F3">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+    <div style="flex: 1 1 460px; min-width: 0">
+      <p style="margin: 0; color: #137077; font-weight: 700">{{ d.about.label | escape }}</p>
+      <h2 style="margin: 8px 0 24px; font-size: clamp(28px, 6vw, 40px); line-height: 1.3; font-weight: 900; letter-spacing: -0.02em">{{ d.about.heading | escape | newline_to_br }}</h2>
+      {%- if d.about.quote != blank %}
+      <p style="margin: 0 0 24px; padding-left: 16px; border-left: 4px solid #3DBCC2; font-size: 20px; font-weight: 700; line-height: 1.5">{{ d.about.quote | escape }}</p>
+      {%- endif %}
+      {%- for para in d.about.paragraphs %}
+      <p style="margin: 0 0 14px; font-size: 17px; color: #3F5A5E; line-height: 1.8">{{ para | escape | newline_to_br }}</p>
       {%- endfor %}
+      <p style="margin: 20px 0 0; font-size: 17px; font-weight: 700">{{ d.about.sign | escape }}</p>
     </div>
+    {%- if d.about.photos.size > 0 %}
+    <div style="flex: 1 1 420px; min-width: 0">
+      <div class="car" aria-roledescription="carousel" aria-label="대표 사진" style="position: relative">
+        <div class="car-track" id="carTrack" tabindex="0" style="display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 20px; background: #DDE7E8">
+          {%- for ph in d.about.photos %}
+          <img class="car-slide" {% unless forloop.first %}loading="lazy" {% endunless %}src="{{ ph.image | escape }}" alt="{{ ph.alt | escape }}" style="flex: 0 0 100%; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; scroll-snap-align: start; display: block">
+          {%- endfor %}
+        </div>
+        {%- if d.about.photos.size > 1 %}
+        <button type="button" class="car-btn" id="carPrev" aria-label="이전 사진" style="left: 12px">‹</button>
+        <button type="button" class="car-btn" id="carNext" aria-label="다음 사진" style="right: 12px">›</button>
+        <div class="car-dots" id="carDots" style="display: flex; justify-content: center; gap: 8px; margin-top: 14px">
+          {%- for ph in d.about.photos %}<button type="button" aria-label="{{ forloop.index }}번째 사진" style="width: 10px; height: 10px; padding: 0; border-radius: 999px; border: 0; background: #B9CDCF; cursor: pointer"></button>{%- endfor %}
+        </div>
+        {%- endif %}
+      </div>
+    </div>
+    {%- endif %}
   </div>
 </section>
-{%- endif %}
 
 {%- if d.reviews.items.size > 0 %}
 <!-- 고객 후기 -->
@@ -131,7 +156,8 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
     <p style="margin: 0; color: #137077; font-weight: 700">{{ d.reviews.label | escape }}</p>
     <h2 style="margin: 8px 0 12px; font-size: clamp(28px, 6vw, 38px); line-height: 1.3; font-weight: 900">{{ d.reviews.heading | escape | newline_to_br }}</h2>
     <p style="margin: 0 0 40px; font-size: 17px; color: #4B6468">{{ d.reviews.text | escape | newline_to_br }}</p>
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; align-items: start">
+    <p class="hs-hint" style="display: none; margin: -24px 0 12px; font-size: 13px; color: #4B6468">옆으로 넘겨보세요 →</p>
+    <div class="hs" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; align-items: start">
       {%- for r in d.reviews.items %}
       <article style="background: #ffffff; border-radius: 16px; padding: 20px; border: 1px solid #DCEBEC">
         <h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 700">{{ r.title | escape }}</h3>
@@ -151,7 +177,8 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
     <p style="margin: 0; color: #137077; font-weight: 700">{{ d.blog.label | escape }}</p>
     <h2 style="margin: 8px 0 12px; font-size: clamp(26px, 5.5vw, 34px); line-height: 1.3; font-weight: 900">{{ d.blog.heading | escape | newline_to_br }}</h2>
     <p style="margin: 0 0 32px; font-size: 17px; color: #4B6468">{{ d.blog.text | escape | newline_to_br }}</p>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+    <p class="hs-hint" style="display: none; margin: -24px 0 12px; font-size: 13px; color: #4B6468">옆으로 넘겨보세요 →</p>
+    <div class="hs" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
       {%- for b in d.blog.posts %}
       <a class="bcard" href="{{ b.url | escape }}" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 6px; background: #ffffff; border-radius: 16px; padding: 14px 14px 18px; text-decoration: none; color: #0E2A30; border: 1px solid #DCEBEC">
         {%- if b.image != blank %}
@@ -194,40 +221,21 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 </section>
 {%- endif %}
 
-<!-- 대표 소개 -->
-<section id="ceo" style="background: #EEF3F3">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
-    <div style="flex: 1 1 460px; min-width: 0">
-      <p style="margin: 0; color: #137077; font-weight: 700">{{ d.about.label | escape }}</p>
-      <h2 style="margin: 8px 0 24px; font-size: clamp(28px, 6vw, 40px); line-height: 1.3; font-weight: 900; letter-spacing: -0.02em">{{ d.about.heading | escape | newline_to_br }}</h2>
-      {%- if d.about.quote != blank %}
-      <p style="margin: 0 0 24px; padding-left: 16px; border-left: 4px solid #3DBCC2; font-size: 20px; font-weight: 700; line-height: 1.5">{{ d.about.quote | escape }}</p>
-      {%- endif %}
-      {%- for para in d.about.paragraphs %}
-      <p style="margin: 0 0 14px; font-size: 17px; color: #3F5A5E; line-height: 1.8">{{ para | escape | newline_to_br }}</p>
+{%- if d.work.photos.size > 0 %}
+<!-- 작업 모습 -->
+<section id="work" style="background: #ffffff">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
+    <p style="margin: 0; color: #137077; font-weight: 700">{{ d.work.label | escape }}</p>
+    <h2 style="margin: 8px 0 12px; font-size: clamp(28px, 6vw, 38px); line-height: 1.3; font-weight: 900">{{ d.work.heading | escape | newline_to_br }}</h2>
+    <p style="margin: 0 0 40px; font-size: 17px; color: #4B6468">{{ d.work.text | escape | newline_to_br }}</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+      {%- for ph in d.work.photos %}
+      <figure style="margin: 0"><img loading="lazy" src="{{ ph.image | escape }}" alt="{{ ph.alt | default: ph.caption | escape }}" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: right center; border-radius: 16px"><figcaption style="margin-top: 10px; font-size: 15px; color: #4B6468">{{ ph.caption | escape }}</figcaption></figure>
       {%- endfor %}
-      <p style="margin: 20px 0 0; font-size: 17px; font-weight: 700">{{ d.about.sign | escape }}</p>
     </div>
-    {%- if d.about.photos.size > 0 %}
-    <div style="flex: 1 1 420px; min-width: 0">
-      <div class="car" aria-roledescription="carousel" aria-label="대표 사진" style="position: relative">
-        <div class="car-track" id="carTrack" tabindex="0" style="display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 20px; background: #DDE7E8">
-          {%- for ph in d.about.photos %}
-          <img class="car-slide" {% unless forloop.first %}loading="lazy" {% endunless %}src="{{ ph.image | escape }}" alt="{{ ph.alt | escape }}" style="flex: 0 0 100%; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; scroll-snap-align: start; display: block">
-          {%- endfor %}
-        </div>
-        {%- if d.about.photos.size > 1 %}
-        <button type="button" class="car-btn" id="carPrev" aria-label="이전 사진" style="left: 12px">‹</button>
-        <button type="button" class="car-btn" id="carNext" aria-label="다음 사진" style="right: 12px">›</button>
-        <div class="car-dots" id="carDots" style="display: flex; justify-content: center; gap: 8px; margin-top: 14px">
-          {%- for ph in d.about.photos %}<button type="button" aria-label="{{ forloop.index }}번째 사진" style="width: 10px; height: 10px; padding: 0; border-radius: 999px; border: 0; background: #B9CDCF; cursor: pointer"></button>{%- endfor %}
-        </div>
-        {%- endif %}
-      </div>
-    </div>
-    {%- endif %}
   </div>
 </section>
+{%- endif %}
 
 <!-- 요금 -->
 <section id="price" style="background: #ffffff">
