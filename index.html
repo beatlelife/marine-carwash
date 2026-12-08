@@ -133,7 +133,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
       <div class="car" aria-roledescription="carousel" aria-label="대표 사진" style="position: relative">
         <div class="car-track" id="carTrack" tabindex="0" style="display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 20px; background: #DDE7E8">
           {%- for ph in d.about.photos %}
-          <img class="car-slide" {% unless forloop.first %}loading="lazy" {% endunless %}src="{{ ph.image | escape }}" alt="{{ ph.alt | escape }}" style="flex: 0 0 100%; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; scroll-snap-align: start; display: block">
+          <img class="car-slide" {% unless forloop.first %}loading="lazy" {% endunless %}src="{{ ph.image | escape }}" alt="{{ ph.alt | escape }}" style="flex: 0 0 100%; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #1A2E33; scroll-snap-align: start; display: block">
           {%- endfor %}
         </div>
         {%- if d.about.photos.size > 1 %}
