@@ -50,7 +50,7 @@ collections:
             name: work
             widget: object
             fields:
-              - { label: "작은 윗줄", name: label, widget: string }
+              - { label: "작은 윗줄 (비워두면 안 보임)", name: label, widget: string, required: false }
               - { label: "제목", name: heading, widget: text }
               - { label: "설명", name: text, widget: text }
               - label: 사진
@@ -65,7 +65,7 @@ collections:
             name: reviews
             widget: object
             fields:
-              - { label: "작은 윗줄", name: label, widget: string }
+              - { label: "작은 윗줄 (비워두면 안 보임)", name: label, widget: string, required: false }
               - { label: "제목", name: heading, widget: text }
               - { label: "설명", name: text, widget: text }
               - label: 후기 카드
@@ -80,7 +80,7 @@ collections:
             name: blog
             widget: object
             fields:
-              - { label: "작은 윗줄", name: label, widget: string }
+              - { label: "작은 윗줄 (비워두면 안 보임)", name: label, widget: string, required: false }
               - { label: "제목", name: heading, widget: text }
               - { label: "설명", name: text, widget: text }
               - { label: "블로그 첫 화면 주소", name: home_url, widget: string, required: false }
@@ -96,20 +96,21 @@ collections:
             name: trust
             widget: object
             fields:
-              - { label: "작은 윗줄", name: label, widget: string }
+              - { label: "작은 윗줄 (비워두면 안 보임)", name: label, widget: string, required: false }
               - { label: "제목", name: heading, widget: text }
               - label: 카드
                 name: items
                 widget: list
                 required: false
                 fields:
+                  - { label: "카드 위 작은 글씨", name: tag, widget: string, required: false }
                   - { label: "카드 제목", name: title, widget: string }
                   - { label: "카드 내용", name: text, widget: text }
           - label: 요금
             name: price
             widget: object
             fields:
-              - { label: "작은 윗줄", name: label, widget: string }
+              - { label: "작은 윗줄 (비워두면 안 보임)", name: label, widget: string, required: false }
               - { label: "제목", name: heading, widget: text }
               - { label: "설명", name: text, widget: string }
               - { label: "굵게 강조할 문장", name: highlight, widget: string, required: false }
@@ -136,7 +137,7 @@ collections:
             name: area
             widget: object
             fields:
-              - { label: "작은 윗줄", name: label, widget: string }
+              - { label: "작은 윗줄 (비워두면 안 보임)", name: label, widget: string, required: false }
               - { label: "제목", name: heading, widget: text }
               - { label: "설명", name: text, widget: text }
               - label: 지역 이름
@@ -149,7 +150,7 @@ collections:
             name: about
             widget: object
             fields:
-              - { label: "작은 윗줄 (메뉴 이름과 같게)", name: label, widget: string }
+              - { label: "작은 윗줄 (비워두면 안 보임)", name: label, widget: string, required: false }
               - { label: "큰 제목", name: heading, widget: text }
               - { label: "인용 한 줄 (왼쪽 민트색 줄)", name: quote, widget: string, required: false }
               - label: 본문 문단
@@ -169,7 +170,7 @@ collections:
             name: faq
             widget: object
             fields:
-              - { label: "작은 윗줄", name: label, widget: string }
+              - { label: "작은 윗줄 (비워두면 안 보임)", name: label, widget: string, required: false }
               - { label: "제목", name: heading, widget: text }
               - label: 질문
                 name: items
