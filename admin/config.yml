@@ -84,6 +84,7 @@ collections:
               - { label: "제목", name: heading, widget: text }
               - { label: "설명", name: text, widget: text }
               - { label: "블로그 첫 화면 주소", name: home_url, widget: string, required: false }
+              - { label: "당근 업체 페이지 주소", name: daangn_url, widget: string, required: false }
               - label: 글 카드
                 name: posts
                 widget: list

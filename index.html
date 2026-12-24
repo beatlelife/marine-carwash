@@ -193,7 +193,10 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
       {%- endfor %}
     </div>
     {%- if d.blog.home_url != blank %}
-    <a href="{{ d.blog.home_url | escape }}" target="_blank" rel="noopener" style="display: inline-block; margin-top: 24px; font-weight: 700; font-size: 16px; padding: 10px 0">블로그 전체 글 보기 →</a>
+    <a href="{{ d.blog.home_url | escape }}" target="_blank" rel="noopener" style="display: inline-block; margin: 24px 24px 0 0; font-weight: 700; font-size: 16px; padding: 10px 0">블로그 전체 글 보기 →</a>
+    {%- endif %}
+    {%- if d.blog.daangn_url != blank %}
+    <a href="{{ d.blog.daangn_url | escape }}" target="_blank" rel="noopener" style="display: inline-block; margin-top: 24px; font-weight: 700; font-size: 16px; padding: 10px 0">당근에서 마린출장세차 보기 →</a>
     {%- endif %}
   </div>
 </section>
