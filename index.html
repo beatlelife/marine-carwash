@@ -64,6 +64,24 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 }
 @media (max-width:640px){ .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:8px;padding:10px 12px;background:#0B1E24} .callbar a{flex:1;text-align:center;padding:14px 0;border-radius:999px;font-weight:700;text-decoration:none;font-family:'Noto Sans KR',sans-serif} body{padding-bottom:72px} }
 </style>
+<!-- 방문 통계: 구글 애널리틱스 (관리자 페이지에는 넣지 않음) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CGCC8S2Q0Q"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-CGCC8S2Q0Q', {allow_google_signals: false, allow_ad_personalization_signals: false});
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a) return;
+  var h = a.getAttribute('href');
+  var name = h.indexOf('tel:') === 0 ? 'phone_click'
+    : h.indexOf('sms:') === 0 ? 'sms_click'
+    : h.indexOf('daangn.com') > -1 ? 'daangn_click'
+    : h.indexOf('blog.naver.com') > -1 ? 'blog_click' : '';
+  if (name) gtag('event', name, {button_text: a.textContent.trim().slice(0, 50)});
+});
+</script>
 </head>
 <body>
 <div style="font-family: 'Noto Sans KR', system-ui, sans-serif; color: #0E2A30; background: #ffffff; word-break: keep-all; line-height: 1.6">
